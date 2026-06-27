@@ -1,0 +1,82 @@
+<%- include('partials/header') %>
+
+<div class="rendering-badge <%= badgeClass %>"><%= badgeText %></div>
+<h1><%= pageTitle %></h1>
+<p class="subtitle">This page was fully rendered on the server side using Node.js and EJS templates before being sent to your browser.</p>
+
+<div class="card" style="border-left: 4px solid var(--accent-color); margin-bottom: 2rem;">
+  <h3 style="margin-bottom: 0.5rem;">💡 Developer Insight</h3>
+  <p style="font-size: 0.9rem; color: var(--text-secondary);">
+    Unlike the static page, if you add a new review or edit the JSON database, this page will **instantly update** upon reload because the server queries the database and renders the HTML fresh on every request.
+  </p>
+</div>
+
+<div class="grid">
+  <% products.forEach(product => { %>
+    <div class="card product-card">
+      <div class="product-info">
+        <div class="product-category"><%= product.category %></div>
+        <h3><%= product.name %></h3>
+        
+        <div class="rating-row">
+          <span class="stars">
+            <% const filled = Math.round(product.rating); %>
+            <%= '★'.repeat(filled) %><%= '☆'.repeat(5 - filled) %>
+          </span>
+          <span style="font-size: 0.85rem; color: var(--text-secondary);">(<%= product.rating %>)</span>
+        </div>
+
+        <div class="product-price">$<%= product.price %></div>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.25rem;"><%= product.description %></p>
+
+        <!-- Reviews section -->
+        <div class="reviews-section">
+          <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem;">Reviews (<%= product.reviews.length %>):</h4>
+          <% if (product.reviews.length === 0) { %>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); font-style: italic;">No reviews yet. Be the first!</p>
+          <% } else { %>
+            <% product.reviews.forEach(review => { %>
+              <div class="review-item">
+                <div class="review-meta">
+                  <strong><%= review.user %></strong>
+                  <span><%= review.date %></span>
+                </div>
+                <div class="rating-row" style="margin-bottom: 0.25rem;">
+                  <span class="stars" style="font-size: 0.75rem;"><%= '★'.repeat(Math.round(review.rating)) %><%= '☆'.repeat(5 - Math.round(review.rating)) %></span>
+                </div>
+                <p><%= review.comment %></p>
+              </div>
+            <% }) %>
+          <% } %>
+        </div>
+
+        <!-- Add Review Form (SSR style) -->
+        <div class="review-form-container">
+          <h4 style="font-size: 0.95rem; margin-top: 1.5rem; margin-bottom: 0.75rem; border-top: 1px dashed var(--border-color); padding-top: 1rem;">Add a Review (SSR Form)</h4>
+          <form action="/ssr/products/<%= product.id %>/reviews" method="POST">
+            <div class="form-group">
+              <input type="text" name="user" class="form-input" placeholder="Your Name" required>
+            </div>
+            <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem;">
+              <label style="margin-bottom: 0;">Rating:</label>
+              <select name="rating" class="form-input" style="width: auto; padding: 0.25rem 0.5rem;" required>
+                <option value="5">5 Stars</option>
+                <option value="4">4 Stars</option>
+                <option value="3">3 Stars</option>
+                <option value="2">2 Stars</option>
+                <option value="1">1 Star</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <textarea name="comment" class="form-textarea" placeholder="Write your review here..." rows="2" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-secondary" style="width: 100%; padding: 0.5rem;">Submit Review</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  <% }) %>
+</div>
+
+<%- include('partials/footer') %>

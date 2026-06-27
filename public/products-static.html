@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Static Products Catalog</title>
+  <link rel="stylesheet" href="/css/theme.css">
+</head>
+
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="/" class="logo">DevSandbox</a>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/products-static.html" class="active">Static File</a>
+        <a href="/ssr/products">SSR (EJS)</a>
+        <a href="/products-ssg.html">SSG</a>
+        <a href="/react">CSR (React)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="rendering-badge badge-static">Static Delivery</div>
+    <h1>Static Products Catalog</h1>
+    <p class="subtitle">This page is loaded directly from a plain HTML file. No database query or server processing
+      happened to render these cards.</p>
+
+    <div class="card" style="border-left: 4px solid var(--text-secondary); margin-bottom: 2rem;">
+      <h3 style="margin-bottom: 0.5rem;">💡 Developer Insight</h3>
+      <p style="font-size: 0.9rem; color: var(--text-secondary);">
+        Open <code>data/products.json</code> and edit the price of the **Wireless Headphones** to
+        <strong>$99.99</strong>. Refresh this page. Notice that the price here is still <strong>$189.99</strong> because
+        this file is hardcoded. Next, check the <strong>SSR (EJS)</strong> page to see the difference!
+      </p>
+    </div>
+
+    <!-- Hardcoded products -->
+    <div class="grid">
+      <!-- Card 1 -->
+      <!-- <div class="card product-card">
+        <div class="product-info">
+          <div class="product-category">Electronics</div>
+          <h3>Aether Sound Wave - Wireless Headphones</h3>
+          <div class="rating-row">
+            <span class="stars">★★★★★</span>
+            <span style="font-size: 0.85rem; color: var(--text-secondary);">(4.8)</span>
+          </div>
+          <div class="product-price">$189.99</div>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">
+            Experience pure auditory bliss with active hybrid noise cancellation, 40-hour battery life, and spatial audio processing.
+          </p>
+
+          <div class="reviews-section">
+            <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem;">User Reviews:</h4>
+            <div class="review-item">
+              <div class="review-meta">
+                <span>Elena Rostova</span>
+                <span>2026-06-15</span>
+              </div>
+              <p>Absolutely incredible sound stage! The noise cancelling is better than my Sony headphones.</p>
+            </div>
+          </div>
+        </div>
+      </div> -->
+
+
+
+
+      <!-- Card 2 -->
+      <!-- <div class="card product-card">
+        <div class="product-info">
+          <div class="product-category">Accessories</div>
+          <h3>Chronos Minimalist Watch</h3>
+          <div class="rating-row">
+            <span class="stars">★★★★☆</span>
+            <span style="font-size: 0.85rem; color: var(--text-secondary);">(4.6)</span>
+          </div>
+          <div class="product-price">$245.00</div>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">
+            Sleek, Bauhaus-inspired analog timepiece featuring a domed sapphire crystal, Swiss quartz movement, and premium Italian leather band.
+          </p>
+
+          <div class="reviews-section">
+            <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem;">User Reviews:</h4>
+            <div class="review-item">
+              <div class="review-meta">
+                <span>Sarah Jenkins</span>
+                <span>2026-05-10</span>
+              </div>
+              <p>A stunner. I get compliments every time I wear it. Extremely accurate.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div> -->
+
+      <!-- Client-side script demonstrating vanilla client-server fetch -->
+      <section class="card" style="margin-top: 3rem; border-color: rgba(99, 102, 241, 0.2);">
+        <h2>⚡ Convert to Client-Side Fetch (AJAX)</h2>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">
+          Even though this file is static, we can write client-side Javascript inside the browser to fetch the live JSON
+          database from the server API <code>/api/products</code> and update the DOM dynamically.
+        </p>
+        <button id="fetch-live-btn" class="btn btn-primary">Fetch Live Prices from API</button>
+        <div id="live-result" style="margin-top: 1.25rem; font-size: 0.9rem;"></div>
+      </section>
+  </main>
+
+  <script>
+    document.getElementById('fetch-live-btn').addEventListener('click', async () => {
+      const resultDiv = document.getElementById('live-result');
+      resultDiv.innerHTML = '<div class="spinner" style="width: 20px; height: 20px; border-width: 2px;"></div>';
+      try {
+        const response = await fetch('/api/products');
+        const products = await response.json();
+
+        let html = '<h4 style="margin-bottom: 0.5rem;">Live Prices from API:</h4><ul>';
+        products.forEach(p => {
+          html += `<li><strong>${p.name}</strong>: <span style="color: #34d399; font-weight: 600;">$${p.price}</span> (Rating: ${p.rating})</li>`;
+        });
+        html += '</ul>';
+        resultDiv.innerHTML = html;
+      } catch (err) {
+        resultDiv.innerHTML = `<span style="color: var(--danger-color)">Error fetching live data: ${err.message}</span>`;
+      }
+    });
+  </script>
+</body>
+
+</html>

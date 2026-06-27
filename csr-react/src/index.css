@@ -1,0 +1,9 @@
+/* Local CSS Overrides for React application */
+.csr-container {
+  padding-bottom: 2rem;
+}
+
+.review-form-container form {
+  display: flex;
+  flex-direction: column;
+}

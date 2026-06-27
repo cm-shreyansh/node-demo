@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>
+    <%= typeof pageTitle !=='undefined' ? pageTitle : 'DevSandbox SSR' %>
+  </title>
+  <link rel="stylesheet" type="text/css" href="/css/theme.css">
+</head>
+
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="/" class="logo">DevSandbox</a>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/products-static.html">Static File</a>
+        <a href="/ssr/products"
+          class="<%= typeof badgeClass !== 'undefined' && badgeClass === 'badge-ssr' ? 'active' : '' %>">SSR (EJS)</a>
+        <a href="/products-ssg.html"
+          class="<%= typeof badgeClass !== 'undefined' && badgeClass === 'badge-ssg' ? 'active' : '' %>">SSG</a>
+        <a href="http://localhost:5174/react"
+          class="<%= typeof badgeClass !== 'undefined' && badgeClass === 'badge-csr' ? 'active' : '' %>">CSR (React)</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">

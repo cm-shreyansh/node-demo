@@ -1,0 +1,95 @@
+[
+  {
+    "id": 1,
+    "name": "Aether Sound Wave - Wireless Headphones",
+    "price": 189.99,
+    "description": "Experience pure auditory bliss with active hybrid noise cancellation, 40-hour battery life, and spatial audio processing.",
+    "category": "Electronics",
+    "rating": 4.8,
+    "image": "/images/headphones.jpg",
+    "reviews": [
+      {
+        "id": 101,
+        "user": "Elena Rostova",
+        "rating": 5,
+        "comment": "Absolutely incredible sound stage! The noise cancelling is better than my Sony headphones.",
+        "date": "2026-06-15"
+      },
+      {
+        "id": 102,
+        "user": "Marcus Brody",
+        "rating": 4.5,
+        "comment": "Super comfortable for long coding sessions, though the bass is slightly heavy out of the box.",
+        "date": "2026-06-20"
+      },
+      {
+        "id": 1782550962901,
+        "user": "this is it",
+        "rating": 5,
+        "comment": "yes",
+        "date": "2026-06-27"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Chronos Minimalist Watch",
+    "price": 245,
+    "description": "Sleek, Bauhaus-inspired analog timepiece featuring a domed sapphire crystal, Swiss quartz movement, and premium Italian leather band.",
+    "category": "Accessories",
+    "rating": 5,
+    "image": "/images/watch.jpg",
+    "reviews": [
+      {
+        "id": 201,
+        "user": "Sarah Jenkins",
+        "rating": 5,
+        "comment": "A stunner. I get compliments every time I wear it. Extremely accurate.",
+        "date": "2026-05-10"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Krypton Mechanical Keyboard",
+    "price": 129.5,
+    "description": "75% compact hot-swappable keyboard with pre-lubed linear switches, double-shot PBT keycaps, and custom acoustic dampening foam.",
+    "category": "Electronics",
+    "rating": 4.9,
+    "image": "/images/keyboard.jpg",
+    "reviews": [
+      {
+        "id": 301,
+        "user": "Takahiro Sato",
+        "rating": 5,
+        "comment": "The typing feel is incredibly buttery. Best stock keyboard I have ever purchased.",
+        "date": "2026-06-01"
+      },
+      {
+        "id": 302,
+        "user": "David K.",
+        "rating": 4.8,
+        "comment": "Sounds amazing. Hot-swappable switches make customization a breeze.",
+        "date": "2026-06-24"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Lumina Smart Desk Lamp",
+    "price": 79.99,
+    "description": "Smart LED lamp with customizable color temperature, ambient backlighting, and built-in Qi wireless charging pad.",
+    "category": "Home Office",
+    "rating": 4.2,
+    "image": "/images/lamp.jpg",
+    "reviews": [
+      {
+        "id": 401,
+        "user": "Lina Alvarez",
+        "rating": 4,
+        "comment": "Great light quality and integration with Home Assistant. Qi charging is a bit slow though.",
+        "date": "2026-04-18"
+      }
+    ]
+  }
+]

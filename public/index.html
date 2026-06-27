@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Developer Training Sandbox</title>
+  <link rel="stylesheet" href="/css/theme.css">
+</head>
+
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="/" class="logo">DevSandbox</a>
+      <nav>
+        <a href="/" class="active">Home</a>
+        <a href="/products-static.html">Static File</a>
+        <a href="/ssr/products">SSR (EJS)</a>
+        <a href="/products-ssg.html">SSG</a>
+        <a href="http://localhost:5174/react/">CSR (React)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="sandbox-hero">
+      <div class="rendering-badge badge-static">Welcome Developer</div>
+      <h1>Web Rendering & Git Sandbox</h1>
+      <p class="subtitle">
+        Explore client-server architectures, multiple frontend rendering strategies, and essential Git workflows in one
+        hands-on project.
+      </p>
+    </section>
+
+    <section class="sandbox-grid">
+      <!-- Static Files -->
+      <div class="card mode-card">
+        <div class="mode-info">
+          <div class="rendering-badge badge-static">Static Delivery</div>
+          <h3>Plain Static HTML</h3>
+          <p>Serve raw HTML/CSS directly to the browser. Great for speed and low cost, but cannot show dynamic database
+            changes directly on load.</p>
+        </div>
+        <a href="/products-static.html" class="btn btn-secondary">Open Static Demo</a>
+      </div>
+
+      <!-- SSR -->
+      <div class="card mode-card">
+        <div class="mode-info">
+          <div class="rendering-badge badge-ssr">Server-Side Rendering</div>
+          <h3>Dynamic SSR (EJS)</h3>
+          <p>Generate HTML dynamically on the server for each request using EJS templates. Allows showing fresh DB data
+            directly on page load.</p>
+        </div>
+        <a href="/ssr/products" class="btn btn-primary">Open SSR Demo</a>
+      </div>
+
+      <!-- SSG -->
+      <div class="card mode-card">
+        <div class="mode-info">
+          <div class="rendering-badge badge-ssg">Static Site Generation</div>
+          <h3>Pre-rendered SSG</h3>
+          <p>Pre-render template pages into static HTML files at build time. Super fast load speeds, but database
+            updates require a rebuild/re-deploy.</p>
+        </div>
+        <a href="/products-ssg.html" class="btn btn-secondary">Open SSG Demo</a>
+      </div>
+
+      <!-- CSR -->
+      <div class="card mode-card">
+        <div class="mode-info">
+          <div class="rendering-badge badge-csr">Client-Side Rendering</div>
+          <h3>Single Page App (React)</h3>
+          <p>The server returns a minimal HTML file, and the client's browser fetches data from our JSON API via React
+            hooks to paint the UI.</p>
+        </div>
+        <a href="/react" class="btn btn-secondary">Open CSR Demo (React)</a>
+      </div>
+    </section>
+
+    <section class="card git-card" style="margin-top: 3rem;">
+      <h2>🎓 Interactive Git Conflict Training</h2>
+      <p style="color: var(--text-secondary); margin-bottom: 1.25rem;">
+        Learn how conflicts happen, how to read Git diff tags, and how to safely merge branches. Run the automated setup
+        script to try it yourself:
+      </p>
+      <div class="code-block">
+        # In your terminal, run:<br>
+        npm run setup:git-conflict
+      </div>
+      <p style="font-size: 0.9rem; color: var(--text-secondary);">
+        This script will initialize a local git repo, spawn a merge conflict, and guide you through the process of
+        resolving it.
+      </p>
+    </section>
+  </main>
+</body>
+
+</html>

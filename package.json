@@ -1,0 +1,29 @@
+{
+  "name": "developer-training-playground",
+  "version": "1.0.0",
+  "description": "A hands-on sandbox for developers to learn SSR, CSR, SSG, Static files, APIs, and Git workflows.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build:ssg": "node scripts/ssg-build.js",
+    "setup:git-conflict": "node scripts/setup-git-conflict.js"
+  },
+  "keywords": [
+    "education",
+    "express",
+    "ejs",
+    "react",
+    "ssr",
+    "csr",
+    "ssg",
+    "git"
+  ],
+  "author": "Antigravity",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2"
+  }
+}

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SSG Pre-rendered Products Catalog</title>
+  <link rel="stylesheet" href="/css/theme.css">
+</head>
+
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="/" class="logo">DevSandbox</a>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/products-static.html">Static File</a>
+        <a href="/ssr/products" class="">SSR (EJS)</a>
+        <a href="/products-ssg.html" class="active">SSG</a>
+        <a href="http://localhost:5174" target="_blank">CSR (React)</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+
+
+    <div class="rendering-badge badge-ssg">SSG (Static Site Generated)</div>
+    <h1>SSG Pre-rendered Products Catalog</h1>
+    <p class="subtitle">This page was fully rendered on the server side using Node.js and EJS templates before being
+      sent to your browser.</p>
+
+    <div class="card" style="border-left: 4px solid var(--accent-color); margin-bottom: 2rem;">
+      <h3 style="margin-bottom: 0.5rem;">💡 Developer Insight</h3>
+      <p style="font-size: 0.9rem; color: var(--text-secondary);">
+        Unlike the static page, if you add a new review or edit the JSON database, this page will **instantly update**
+        upon reload because the server queries the database and renders the HTML fresh on every request.
+      </p>
+    </div>
+
+
+    <!-- SSG DEVELOPER BANNER START -->
+    <div class="card" style="border-left: 4px solid var(--success-color); margin-bottom: 2rem;">
+      <h3 style="margin-bottom: 0.5rem; color: #34d399;">🛠️ SSG Built Page</h3>
+      <p style="font-size: 0.9rem; color: var(--text-secondary);">
+        This file was pre-rendered (SSG) at <strong>6/27/2026, 2:30:41 PM</strong> by running
+        <code>npm run build:ssg</code>.
+        If you add a new review or edit the JSON database, this page will <strong>not</strong> change until you rebuild
+        this file by running the script again!
+      </p>
+    </div>
+    <div class="grid">
+
+      <div class="card product-card">
+        <div class="product-info">
+          <div class="product-category">Electronics</div>
+          <h3>Aether Sound Wave - Wireless Headphones</h3>
+
+          <div class="rating-row">
+            <span class="stars">
+
+              ★★★★★
+            </span>
+            <span style="font-size: 0.85rem; color: var(--text-secondary);">(4.8)</span>
+          </div>
+
+          <div class="product-price">$189.99</div>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.25rem;">Experience pure auditory
+            bliss with active hybrid noise cancellation, 40-hour battery life, and spatial audio processing.</p>
+
+          <!-- Reviews section -->
+          <div class="reviews-section">
+            <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem;">Reviews (2):</h4>
+
+
+            <div class="review-item">
+              <div class="review-meta">
+                <strong>Elena Rostova</strong>
+                <span>2026-06-15</span>
+              </div>
+              <div class="rating-row" style="margin-bottom: 0.25rem;">
+                <span class="stars" style="font-size: 0.75rem;">★★★★★</span>
+              </div>
+              <p>Absolutely incredible sound stage! The noise cancelling is better than my Sony headphones.</p>
+            </div>
+
+            <div class="review-item">
+              <div class="review-meta">
+                <strong>Marcus Brody</strong>
+                <span>2026-06-20</span>
+              </div>
+              <div class="rating-row" style="margin-bottom: 0.25rem;">
+                <span class="stars" style="font-size: 0.75rem;">★★★★★</span>
+              </div>
+              <p>Super comfortable for long coding sessions, though the bass is slightly heavy out of the box.</p>
+            </div>
+
+
+          </div>
+
+          <!-- Add Review Form (SSR style) -->
+          <div class="review-form-container">
+            <h4
+              style="font-size: 0.95rem; margin-top: 1.5rem; margin-bottom: 0.75rem; border-top: 1px dashed var(--border-color); padding-top: 1rem;">
+              Add a Review (SSR Form)</h4>
+            <form action="/ssr/products/1/reviews" method="POST">
+              <div class="form-group">
+                <input type="text" name="user" class="form-input" placeholder="Your Name" required>
+              </div>
+              <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem;">
+                <label style="margin-bottom: 0;">Rating:</label>
+                <select name="rating" class="form-input" style="width: auto; padding: 0.25rem 0.5rem;" required>
+                  <option value="5">5 Stars</option>
+                  <option value="4">4 Stars</option>
+                  <option value="3">3 Stars</option>
+                  <option value="2">2 Stars</option>
+                  <option value="1">1 Star</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <textarea name="comment" class="form-textarea" placeholder="Write your review here..." rows="2"
+                  required></textarea>
+              </div>
+              <button type="submit" class="btn btn-secondary" style="width: 100%; padding: 0.5rem;">Submit
+                Review</button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="card product-card">
+        <div class="product-info">
+          <div class="product-category">Accessories</div>
+          <h3>Chronos Minimalist Watch</h3>
+
+          <div class="rating-row">
+            <span class="stars">
+
+              ★★★★★
+            </span>
+            <span style="font-size: 0.85rem; color: var(--text-secondary);">(4.6)</span>
+          </div>
+
+          <div class="product-price">$245</div>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.25rem;">Sleek, Bauhaus-inspired
+            analog timepiece featuring a domed sapphire crystal, Swiss quartz movement, and premium Italian leather
+            band.</p>
+
+          <!-- Reviews section -->
+          <div class="reviews-section">
+            <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem;">Reviews (1):</h4>
+
+
+            <div class="review-item">
+              <div class="review-meta">
+                <strong>Sarah Jenkins</strong>
+                <span>2026-05-10</span>
+              </div>
+              <div class="rating-row" style="margin-bottom: 0.25rem;">
+                <span class="stars" style="font-size: 0.75rem;">★★★★★</span>
+              </div>
+              <p>A stunner. I get compliments every time I wear it. Extremely accurate.</p>
+            </div>
+
+
+          </div>
+
+          <!-- Add Review Form (SSR style) -->
+          <div class="review-form-container">
+            <h4
+              style="font-size: 0.95rem; margin-top: 1.5rem; margin-bottom: 0.75rem; border-top: 1px dashed var(--border-color); padding-top: 1rem;">
+              Add a Review (SSR Form)</h4>
+            <form action="/ssr/products/2/reviews" method="POST">
+              <div class="form-group">
+                <input type="text" name="user" class="form-input" placeholder="Your Name" required>
+              </div>
+              <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem;">
+                <label style="margin-bottom: 0;">Rating:</label>
+                <select name="rating" class="form-input" style="width: auto; padding: 0.25rem 0.5rem;" required>
+                  <option value="5">5 Stars</option>
+                  <option value="4">4 Stars</option>
+                  <option value="3">3 Stars</option>
+                  <option value="2">2 Stars</option>
+                  <option value="1">1 Star</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <textarea name="comment" class="form-textarea" placeholder="Write your review here..." rows="2"
+                  required></textarea>
+              </div>
+              <button type="submit" class="btn btn-secondary" style="width: 100%; padding: 0.5rem;">Submit
+                Review</button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="card product-card">
+        <div class="product-info">
+          <div class="product-category">Electronics</div>
+          <h3>Krypton Mechanical Keyboard</h3>
+
+          <div class="rating-row">
+            <span class="stars">
+
+              ★★★★★
+            </span>
+            <span style="font-size: 0.85rem; color: var(--text-secondary);">(4.9)</span>
+          </div>
+
+          <div class="product-price">$129.5</div>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.25rem;">75% compact hot-swappable
+            keyboard with pre-lubed linear switches, double-shot PBT keycaps, and custom acoustic dampening foam.</p>
+
+          <!-- Reviews section -->
+          <div class="reviews-section">
+            <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem;">Reviews (2):</h4>
+
+
+            <div class="review-item">
+              <div class="review-meta">
+                <strong>Takahiro Sato</strong>
+                <span>2026-06-01</span>
+              </div>
+              <div class="rating-row" style="margin-bottom: 0.25rem;">
+                <span class="stars" style="font-size: 0.75rem;">★★★★★</span>
+              </div>
+              <p>The typing feel is incredibly buttery. Best stock keyboard I have ever purchased.</p>
+            </div>
+
+            <div class="review-item">
+              <div class="review-meta">
+                <strong>David K.</strong>
+                <span>2026-06-24</span>
+              </div>
+              <div class="rating-row" style="margin-bottom: 0.25rem;">
+                <span class="stars" style="font-size: 0.75rem;">★★★★★</span>
+              </div>
+              <p>Sounds amazing. Hot-swappable switches make customization a breeze.</p>
+            </div>
+
+
+          </div>
+
+          <!-- Add Review Form (SSR style) -->
+          <div class="review-form-container">
+            <h4
+              style="font-size: 0.95rem; margin-top: 1.5rem; margin-bottom: 0.75rem; border-top: 1px dashed var(--border-color); padding-top: 1rem;">
+              Add a Review (SSR Form)</h4>
+            <form action="/ssr/products/3/reviews" method="POST">
+              <div class="form-group">
+                <input type="text" name="user" class="form-input" placeholder="Your Name" required>
+              </div>
+              <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem;">
+                <label style="margin-bottom: 0;">Rating:</label>
+                <select name="rating" class="form-input" style="width: auto; padding: 0.25rem 0.5rem;" required>
+                  <option value="5">5 Stars</option>
+                  <option value="4">4 Stars</option>
+                  <option value="3">3 Stars</option>
+                  <option value="2">2 Stars</option>
+                  <option value="1">1 Star</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <textarea name="comment" class="form-textarea" placeholder="Write your review here..." rows="2"
+                  required></textarea>
+              </div>
+              <button type="submit" class="btn btn-secondary" style="width: 100%; padding: 0.5rem;">Submit
+                Review</button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="card product-card">
+        <div class="product-info">
+          <div class="product-category">Home Office</div>
+          <h3>Lumina Smart Desk Lamp</h3>
+
+          <div class="rating-row">
+            <span class="stars">
+
+              ★★★★☆
+            </span>
+            <span style="font-size: 0.85rem; color: var(--text-secondary);">(4.2)</span>
+          </div>
+
+          <div class="product-price">$79.99</div>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.25rem;">Smart LED lamp with
+            customizable color temperature, ambient backlighting, and built-in Qi wireless charging pad.</p>
+
+          <!-- Reviews section -->
+          <div class="reviews-section">
+            <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem;">Reviews (1):</h4>
+
+
+            <div class="review-item">
+              <div class="review-meta">
+                <strong>Lina Alvarez</strong>
+                <span>2026-04-18</span>
+              </div>
+              <div class="rating-row" style="margin-bottom: 0.25rem;">
+                <span class="stars" style="font-size: 0.75rem;">★★★★☆</span>
+              </div>
+              <p>Great light quality and integration with Home Assistant. Qi charging is a bit slow though.</p>
+            </div>
+
+
+          </div>
+
+          <!-- Add Review Form (SSR style) -->
+          <div class="review-form-container">
+            <h4
+              style="font-size: 0.95rem; margin-top: 1.5rem; margin-bottom: 0.75rem; border-top: 1px dashed var(--border-color); padding-top: 1rem;">
+              Add a Review (SSR Form)</h4>
+            <form action="/ssr/products/4/reviews" method="POST">
+              <div class="form-group">
+                <input type="text" name="user" class="form-input" placeholder="Your Name" required>
+              </div>
+              <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem;">
+                <label style="margin-bottom: 0;">Rating:</label>
+                <select name="rating" class="form-input" style="width: auto; padding: 0.25rem 0.5rem;" required>
+                  <option value="5">5 Stars</option>
+                  <option value="4">4 Stars</option>
+                  <option value="3">3 Stars</option>
+                  <option value="2">2 Stars</option>
+                  <option value="1">1 Star</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <textarea name="comment" class="form-textarea" placeholder="Write your review here..." rows="2"
+                  required></textarea>
+              </div>
+              <button type="submit" class="btn btn-secondary" style="width: 100%; padding: 0.5rem;">Submit
+                Review</button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+  <footer
+    style="margin-top: 5rem; padding: 2rem 0; border-top: 1px solid var(--border-color); text-align: center; color: var(--text-secondary); font-size: 0.85rem;">
+    <div class="container">
+      <p>&copy; 2026 Developer Training Sandbox. Built for hands-on learning.</p>
+    </div>
+  </footer>
+</body>
+
+</html>
